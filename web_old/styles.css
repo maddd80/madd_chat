@@ -1,0 +1,183 @@
+@import url('https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap');
+
+* {
+    font-family: "Patrick Hand", cursive;
+    margin: 0;
+    padding: 0;
+    font-size: 1rem;
+}
+
+/* @font-face {
+    font-family: 'Tajawal';
+    src: url('./fonts/Caster.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+} */
+
+
+#app {
+    font-family: "Patrick Hand", cursive;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    color: white;
+    background-color: transparent;
+}
+
+.chat-window {
+    position: absolute;
+    top: 5%;
+    left: 1vw;
+    width: 48%;
+    height: 27%;
+    padding: 1vh 1vw;
+    max-width: 22vw;
+    background-color: rgba(255, 255, 255, 0);
+    --webkit-animation-duration: 2s;
+}
+
+.chat-messages {
+    max-height: 100%;
+    font-size: 1.0rem;
+    overflow: hidden;
+    word-break: break-word;
+    box-sizing: border-box;
+    display: block;
+}
+
+.chat-input {
+    font-size: 1.2rem;
+    position: inherit;
+    margin-top: 369px;
+    margin-left: 1vw;
+    max-width: 25.25vw;
+    left: 1vw;
+    width: 60%;
+    box-sizing: border-box;
+}
+
+.input-wrap {
+  position: relative;
+  width: 95%;
+}
+
+.prefix {
+  position: absolute;
+  top: 50%;
+  left: 10px;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+}
+
+.prefix img {
+  width: 24px;
+  height: 24px;
+  opacity: 0.9;
+}
+
+input {
+  font-size: 1.1rem;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 0.8rem 1rem 0.8rem 45px; /* <-- space for the icon */
+  color: #fff;
+  background-color: rgba(0, 0, 0, 0.76);
+  border: none;
+  /* border-radius: 5px; */
+  height: 3.2vh !important;
+  outline: none;
+}
+
+input:focus {
+    outline: none;
+}
+
+input::placeholder {
+    color: white;
+    opacity: 1;
+}
+
+.max-length {
+  position: absolute;
+  right: 10px;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.9rem;
+  user-select: none;
+  pointer-events: none;
+}
+
+.msg {
+    font-family: "Patrick Hand", cursive;
+    vertical-align: baseline;
+    padding-right: 11px;
+    line-height: 1;
+    font-size: calc(2.7vh);
+    margin-bottom: 0.5vh;
+}
+
+.suggestions {
+    margin-top: 5px;
+    list-style-type: none;
+    padding: 15px;
+    padding-left: 20px;
+    font-size: 1.1rem;
+    box-sizing: border-box;
+    color: #ffffff;
+    background: #3f3f3f60;
+    filter: drop-shadow(0 0 0.55rem rgb(0, 0, 0));
+    width: 95%;
+    border: none;
+}
+
+.help {
+    margin-top: -10px;
+    color: #b0bbbd;
+}
+
+.suggestion {
+    margin-bottom: 0.5px;
+}
+
+.param {
+    color: #ffffff;
+}
+
+.param.disabled {           /* same element with both classes */
+  color: #b0bbbd;
+}
+
+.chat-message {
+    display: block !important;
+    padding: 1vw;
+    padding-top: 0.6vw;
+    padding-bottom: 0.7vw;
+    width: 100%;
+    overflow: hidden;
+    word-break: break-word;
+    box-sizing: border-box;
+    background: #0000007a center / 100% 100% no-repeat;
+    /* box-shadow: 0px 0px 10px -5px rgba(0, 0, 0, 1); */
+}
+/* 
+.chat-message iconify-icon {
+    display: flex;
+    font-size: 1.3vw;
+} */
+
+/* .me {
+    background: url(/web/mebox.png) center / 100% 100% no-repeat;
+}
+
+.do {
+    background: url(/web/dobox.png) center / 100% 100% no-repeat;
+}
+
+.whisper {
+    background: url(/web/whisperbox.png) center / 100% 100% no-repeat;
+}
+
+.whisper2 {
+    background: url(/web/whisperbox2.png) center / 100% 100% no-repeat;
+} */

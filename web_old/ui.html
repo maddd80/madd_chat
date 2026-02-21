@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+    <meta charset="UTF-8">
+    <head>
+        <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+        <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+        <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+        <link href="animate.min.css" rel="stylesheet">
+        <link href="styles.css" rel="stylesheet"></link>
+        <script src="vue.js"></script>
+    </head>
+    <body>
+        <div id="app"></div>
+
+        <script type="text/x-template" id="app_template">
+            <div id="app">
+                <div class="chat-window" :style="this.style" :class="{ 'fadeOutUp animated': !showWindow, 'hidden': shouldHide }">
+                    <div class="chat-messages" ref="messages">
+                        <message v-for="msg in messages"
+                            :templates="templates"
+                            :multiline="msg.multiline"
+                            :args="msg.args"
+                            :color="msg.color"
+                            :template="msg.template"
+                            :template-id="msg.templateId"
+                            :key="msg">
+                        </message>
+                    </div>
+                </div>
+                <div class="chat-input" v-show="showInput">
+                    <div class="input-wrap">
+                        <span class="prefix">
+                            <img src="loading.gif" id="iconpng" alt="BScript">
+                        </span>
+
+                        <input
+                        v-model="message"
+                        ref="input"
+                        type="text"
+                        placeholder="Enter Command"
+                        autofocus
+                        spellcheck="false"
+                        @keyup.esc="hideInput"
+                        @keyup="keyUp"
+                        @keydown="keyDown"
+                        @keypress.enter.prevent="send"
+                        :maxlength="activeMaxLength ? activeMaxLength + commandPrefixLength : null"
+                        >
+
+                        <!-- ✅ Counter (for parameter only) -->
+                        <span class="max-length" v-if="activeMaxLength">
+                            {{ paramLength }} / {{ activeMaxLength }}   
+                        </span>
+                    </div>
+                    <suggestions :message="message" :suggestions="suggestions"></suggestions>
+                </div>
+
+            </div>
+        </script>
+
+        <script type="text/x-template" id="message_template">
+            <div class="msg" :class="{ multiline }">
+                <span v-html="textEscaped"></span>
+            </div>
+        </script>
+
+        <script type="text/x-template" id="suggestions_template">
+            <div class="suggestions-wrap" v-show="currentSuggestions.length > 0">
+                <ul class="suggestions">
+                    <li class="suggestion" v-for="s in currentSuggestions">
+                        <p>
+                            <span :class="{ 'disabled': s.disabled }">
+                                {{s.name}}
+                            </span>
+                            <span class="param"
+                            v-for="(p, index) in s.params"
+                            :class="{ 'disabled': p.disabled }">
+                                [{{p.name}}]
+                            </span>
+                        </p>
+                    </li>
+                </ul>
+            </div>
+        </script>
+
+        <script src="suggestions.js" type="text/javascript"></script>
+        <script src="message.js" type="text/javascript"></script>
+        <script src="app.js" type="text/javascript"></script>
+
+        <script type="text/javascript">
+            window.post = (url, data) => {
+                var request = new XMLHttpRequest();
+                request.open('POST', url, true);
+                request.setRequestHeader('Content-Type', 'application/json; charset=UTF-8');
+                request.send(data);
+            }
+
+            const instance = new Vue({
+                el: '#app',
+                render: h => h(APP),
+            });
+
+            window.emulate = (type, detail = {}) => {
+                detail.type = type;
+                window.dispatchEvent(new CustomEvent('message', {
+                    detail,
+                }));
+            };
+        </script>
+    </body>
+</html>
